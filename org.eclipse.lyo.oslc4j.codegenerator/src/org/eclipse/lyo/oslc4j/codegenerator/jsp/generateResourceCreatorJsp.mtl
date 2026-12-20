@@ -65,18 +65,20 @@
   [/for]
 %>
 
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
     <title>[aCreationDialog.title/]</title>
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0" integrity="sha384-BvJpBiO8Kh31EqtJe5DRIeWrHWnCGkwytKs9NKFi86Hhw96dEqdEMzZDeK9iEGTc" crossorigin="anonymous"></script>
+    [generateBladesTags()/]
+    [generateHtmxTag()/]
   </head>
-  <body style="padding: 10px;">
-    <div id="bugzilla-body">
-    <form id="Create" method="POST" action="<%= creatorUri %>" class="enter_bug_form"
+  <body>
+    <main class="container">
+    <form id="Create" method="POST" action="<%= creatorUri %>"
           hx-post="<%= creatorUri %>" hx-swap="none"
           hx-on::after:request="if (ctx.response.status === 201) window.parent.postMessage('oslc-response:' + ctx.text, '*')">
-        <table style="clear: both;">
         [if not (aCreationDialog.resourceTypes->size() = 1)]
         // TODO Implement code to create the creation form. This method seems to be expected to handle more than a single type of resources.
         [else]
@@ -84,35 +86,22 @@
         [comment TODO: This whole way of producing the form should be rethought. Which approach gives the programmer
         best possibility to modify the generated stuff. (hiding fields, changing the format, removing fields, etc.)/]
         [for (aProperty: ResourceProperty | (aResource.resourceProperties->asSequence())->union(interfaceProperties(aResource)))]
-          <tr>
-            <td>
-            [propertyToHtmlForCreation(aProperty)/]
-            </td>
-          </tr>
+        [propertyToHtmlForCreation(aProperty)/]
         [/for]
         [for (aProperty: ResourceProperty | inheritedProperties(aResource))]
-          <tr>
-            <td>
-            [propertyToHtmlForCreation(aProperty)/]
-            </td>
-          </tr>
+        [propertyToHtmlForCreation(aProperty)/]
         [/for]
         [/let]
         [/if]
-          <tr>
-            <td></td>
-            <td>
-              <input type="submit" value="Submit">
-              <input type="reset">
-            </td>
-          </tr>
-        </table>
-        <div style="width: 500px;">
+        <div class="grid">
+          <div></div>
+          <div>
+            <input type="submit" value="Submit">
+            <input type="reset" class="secondary">
+          </div>
         </div>
       </form>
-
-      <div style="clear: both;"></div>
-    </div>
+    </main>
   </body>
 </html>
 [/let]

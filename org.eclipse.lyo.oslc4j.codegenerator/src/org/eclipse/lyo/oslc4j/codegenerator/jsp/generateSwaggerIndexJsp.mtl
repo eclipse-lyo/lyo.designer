@@ -48,11 +48,8 @@
 [/template]
 
 [template private generateHeadForSwaggerDisabled(anAdaptorInterface : AdaptorInterface)]
-    <link href="<c:url value="/static/css/bootstrap-4.0.0-beta.min.css"/>" rel="stylesheet">
+    [generateBladesTags()/]
     <link href="<c:url value="/static/css/adaptor.css"/>" rel="stylesheet">
-
-    <script src="<c:url value="/static/js/jquery-3.2.1.min.js"/>"></script>
-    <script src="<c:url value="/static/js/bootstrap-4.0.0-beta.min.js"/>"></script>
 [/template]
 
 [template private generateBodyForSwaggerEnabled(anAdaptorInterface : AdaptorInterface)]
@@ -83,33 +80,30 @@
 [/template]
 
 [template private generateBodyForSwaggerDisabled(anAdaptorInterface : AdaptorInterface)]
-  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light">
-    <div class="container">
-      <a class="navbar-brand" href="<c:url value="/"/>"><%= application.getServletContextName() %></a>
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="<c:url value="/services/catalog/singleton"/>">Service Provider Catalog</a></li>
-        <li class="nav-item"><a class="nav-link" href="<c:url value="[swaggerIndexJspRelativeFileName(anAdaptorInterface)/]"/>">Swagger UI</a></li>
-      </ul>
-    </div>
+  <nav class="container">
+    <ul>
+      <li><a href="<c:url value="/"/>" class="contrast"><strong><%= application.getServletContextName() %></strong></a></li>
+    </ul>
+    <ul>
+      <li><a href="<c:url value="/services/catalog/singleton"/>">Service Provider Catalog</a></li>
+      <li><a href="<c:url value="[swaggerIndexJspRelativeFileName(anAdaptorInterface)/]"/>">Swagger UI</a></li>
+    </ul>
   </nav>
 
-<div class="container">
-    <div class="alert alert-primary" role="alert">
-        <h4 class="alert-heading">Swagger UI</h4>
-        <hr>
+<main class="container">
+    <article>
+        <h4>Swagger UI</h4>
         <p><strong>You don't seem to have enabled Swagger Documentation!</strong></p>
         <ol>
         <li>Generate the necessary code and annotations for Swagger documentation by checking the "Swagger Documentation" option in the Adaptor model.</li>
         <li>Configure your project according to these <a href="<%= "https://oslc.github.io/developing-oslc-applications/eclipse_lyo/setup-an-oslc-provider-consumer-application.html#provide-openapi-support" %>">Lyo Instructions for Swagger</a></li>
         </ol>
-    </div>
-</div>
-<footer class="footer">
-  <div class="container">
-    <p class="text-muted">
-      OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
-    </p>
-  </div>
+    </article>
+</main>
+<footer>
+  <small>
+    OSLC Adaptor was generated using <a href="http://eclipse.org/lyo">Eclipse Lyo</a>.
+  </small>
 </footer>
 [/template]
 
